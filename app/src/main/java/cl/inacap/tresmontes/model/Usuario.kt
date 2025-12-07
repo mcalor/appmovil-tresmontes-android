@@ -1,28 +1,23 @@
 package cl.inacap.tresmontes.model
 
-// Esto es una "Data Class": Sirve solo para guardar datos, no lógica.
-// Es como una fila de tu Excel.
+// Data class preparada para Firestore
+// Todos los campos tienen valores por defecto (= "") para que Firestore no crashee al leer
 data class Usuario(
-    val rut: String,           // Usaremos el RUT como ID único
-    val clave: String,
-    val nombre: String,
-    val apellido: String,
-    val rol: Rol,              // Usamos un ENUM para evitar errores de escritura
-    val cargo: String,         // "Operario", "Supervisor", etc.
-    val contrato: TipoContrato, // "Indefinido" o "Plazo Fijo"
-    var entregado: Boolean = false // Nuevo campo: false = Pendiente, true = Entregado
+    var email: String = "", // Usaremos el Email como ID del documento (Key)
+    val rut: String = "",
+    val nombre: String = "",
+    val apellido: String = "",
+    val clave: String = "", // (Opcional si usas Google Auth, pero déjala por si acaso)
+
+    // Guardamos los enums como String para facilitar la lectura en la base de datos
+    val rol: String = "EMPLEADO",
+    val cargo: String = "",
+    val contrato: String = "INDEFINIDO", // "INDEFINIDO", "PLAZO_FIJO", "EXTERNO"
+
+    var entregado: Boolean = false
 )
 
-// Enum: Define una lista cerrada de opciones.
-// Así evitas escribir "admi" en vez de "Admin".
-enum class Rol {
-    ADMIN,
-    EMPLEADO,
-    GUARDIA
-}
-
-enum class TipoContrato {
-    INDEFINIDO,
-    PLAZO_FIJO,
-    EXTERNO
-}
+// Mantenemos los Enums para usarlos en la lógica de la App,
+// pero en la BD guardaremos el String.
+enum class Rol { ADMIN, EMPLEADO, GUARDIA }
+enum class TipoContrato { INDEFINIDO, PLAZO_FIJO, EXTERNO }
