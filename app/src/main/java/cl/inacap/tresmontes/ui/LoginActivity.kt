@@ -30,6 +30,8 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        //sembrarDatosDePrueba()
+
         // Inicializamos Firebase Auth
         auth = FirebaseAuth.getInstance()
 
@@ -77,7 +79,8 @@ class LoginActivity : AppCompatActivity() {
                 if (usuario.clave == clave) {
                     navegarAlHome(usuario)
                 } else {
-                    Toast.makeText(this@LoginActivity, "Clave incorrecta", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@LoginActivity, "Clave incorrecta", Toast.LENGTH_SHORT)
+                        .show()
                     resetearBotones()
                 }
             } else {
@@ -132,7 +135,11 @@ class LoginActivity : AppCompatActivity() {
                 navegarAlHome(usuario)
             } else {
                 auth.signOut() // Lo echamos si no está en nómina
-                Toast.makeText(this@LoginActivity, "Acceso Denegado: No estás en la nómina", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@LoginActivity,
+                    "Acceso Denegado: No estás en la nómina",
+                    Toast.LENGTH_LONG
+                ).show()
                 resetearBotones()
             }
         }
@@ -162,9 +169,40 @@ class LoginActivity : AppCompatActivity() {
 
     private fun sembrarDatosDePrueba() {
         lifecycleScope.launch {
-            // ... (Tu código de siembra que ya tienes) ...
-            // Asegúrate que tus usuarios de prueba tengan AMBOS datos:
-            // email="tu@gmail.com" Y TAMBIÉN rut="1111", clave="123"
+            val admin = Usuario(
+                email = "adm.tresmontes1@gmail.com",
+                rut = "1111",
+                clave = "123",
+                nombre = "Big",
+                apellido = "Boss",
+                rol = "ADMIN",
+                contrato = "INDEFINIDO"
+            )
+            FirebaseRepo.guardarUsuario(admin)
+            FirebaseRepo.guardarUsuario(
+                Usuario(
+                    email = "calderon.unab@gmail.com",
+                    rut = "2222",
+                    clave = "123",
+                    nombre = "Miguel",
+                    apellido = "Guardia",
+                    rol = "GUARDIA",
+                    contrato = "EXTERNO"
+                )
+            )
+            FirebaseRepo.guardarUsuario(
+                Usuario(
+                    email = "elxmiguetikfinity@gmail.com",
+                    rut = "3333",
+                    clave = "123",
+                    nombre = "Miguel Andres",
+                    apellido = "Calderon Lorca",
+                    rol = "EMPLEADO",
+                    contrato = "INDEFINIDO",
+                    entregado = false
+                )
+            )
         }
     }
 }
+

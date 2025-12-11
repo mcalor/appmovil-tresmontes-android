@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     // El plugin de Google Services es vital para leer el archivo google-services.json
     id("com.google.gms.google-services")
+    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
 android {
@@ -64,6 +65,7 @@ dependencies {
     // --- BLOQUE CORRUTINAS ---
     // Para no congelar la pantalla mientras cargamos datos de internet
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
+    implementation(libs.play.services.maps)
 
     // Testing (Lo dejamos igual)
     testImplementation(libs.junit)
