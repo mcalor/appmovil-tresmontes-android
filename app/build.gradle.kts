@@ -66,6 +66,9 @@ dependencies {
     // Para no congelar la pantalla mientras cargamos datos de internet
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
     implementation(libs.play.services.maps)
+    // PARA CÁMARA Y CÓDIGOS QR (ZXing)
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    implementation("com.google.zxing:core:3.4.1")
 
     // Testing (Lo dejamos igual)
     testImplementation(libs.junit)
